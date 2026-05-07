@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách thiết bị và phòng Lab</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            background-color: #0d6efd;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .disabled {
+            background-color: gray;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container">
+    <h1>Danh sách thiết bị / phòng Lab</h1>
+
+    <div class="grid">
+        <div class="card" th:each="device : ${devices}">
+            <img th:src="${device.imageUrl}" alt="Ảnh thiết bị">
+
+            <h3 th:text="${device.name}"></h3>
+
+            <p>
+                Loại:
+                <span th:text="${device.type}"></span>
+            </p>
+
+            <p>
+                Số lượng còn lại:
+                <strong th:text="${device.quantity}"></strong>
+            </p>
+
+            <a th:if="${device.quantity > 0}"
+               class="btn"
+               th:href="@{/borrow/{id}(id=${device.id})}">
+                Đăng ký mượn
+            </a>
+
+            <a th:if="${device.quantity <= 0}"
+               class="btn disabled">
+                Hết hàng
+            </a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

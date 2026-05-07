@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="header">
+    <nav style="padding: 15px; background-color: #0d6efd; color: white;">
+        <a th:href="@{/}" style="color: white; margin-right: 20px; text-decoration: none;">
+            Trang sinh viên
+        </a>
+
+        <a th:href="@{/admin/devices}" style="color: white; margin-right: 20px; text-decoration: none;">
+            Quản lý thiết bị
+        </a>
+
+        <a th:href="@{/admin/requests}" style="color: white; text-decoration: none;">
+            Danh sách yêu cầu
+        </a>
+    </nav>
+</div>
+
+</body>
+</html>

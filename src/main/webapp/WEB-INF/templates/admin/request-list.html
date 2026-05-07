@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin - Danh sách yêu cầu mượn</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .container {
+            width: 95%;
+            margin: 30px auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 9px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f1f1f1;
+        }
+
+        .empty {
+            padding: 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container">
+    <h1>Danh sách yêu cầu mượn / sử dụng</h1>
+
+    <div class="empty" th:if="${#lists.isEmpty(requests)}">
+        Chưa có yêu cầu mượn nào.
+    </div>
+
+    <table th:if="${!#lists.isEmpty(requests)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Thiết bị / Phòng</th>
+            <th>Họ tên</th>
+            <th>Mã SV</th>
+            <th>Email</th>
+            <th>Số lượng</th>
+            <th>Ngày nhận</th>
+            <th>Ngày trả</th>
+            <th>Lý do</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="request : ${requests}">
+            <td th:text="${request.id}"></td>
+
+            <td th:text="${request.deviceName}"></td>
+
+            <td th:text="${request.studentName}"></td>
+
+            <td th:text="${request.studentCode}"></td>
+
+            <td th:text="${request.email}"></td>
+
+            <td th:text="${request.quantity}"></td>
+
+            <td th:text="${request.borrowDate}"></td>
+
+            <td th:text="${request.returnDate}"></td>
+
+            <td th:text="${request.reason}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

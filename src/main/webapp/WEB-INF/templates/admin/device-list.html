@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin - Quản lý thiết bị</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f1f1f1;
+        }
+
+        img {
+            width: 100px;
+            height: 70px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container">
+    <h1>Quản lý danh sách thiết bị / phòng Lab</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ảnh</th>
+            <th>Tên</th>
+            <th>Loại</th>
+            <th>Số lượng còn lại</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="device : ${devices}">
+            <td th:text="${device.id}"></td>
+
+            <td>
+                <img th:src="${device.imageUrl}" alt="Ảnh">
+            </td>
+
+            <td th:text="${device.name}"></td>
+
+            <td th:text="${device.type}"></td>
+
+            <td th:text="${device.quantity}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>
